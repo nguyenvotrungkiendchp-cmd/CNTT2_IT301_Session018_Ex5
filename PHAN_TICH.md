@@ -1,164 +1,97 @@
-# PHÂN TÍCH BÀI 5 - ĐIỆN MÁY XANH PRICE SORT CLI
+# phan tich bai 5 dien may xanh
 
-## 1. Phân tích Input / Output
+## 1 input va output
 
-### Chức năng 1: Xem sản phẩm theo giá
+chuc nang xem san pham theo gia
 
-**Input:**
-- Danh sách sản phẩm gồm mã, tên và giá.
-- Lựa chọn thuật toán: Selection sort, Bubble sort hoặc Insertion sort.
+input la danh sach san pham va lua chon thuat toan
 
-**Output:**
-- Danh sách sản phẩm được sắp xếp theo giá tăng dần.
-- Nếu hai sản phẩm bằng giá thì mã nhỏ hơn đứng trước.
-- Số phép so sánh của thuật toán.
+output la danh sach san pham duoc sap xep theo gia tang dan va so phep so sanh
 
-**Trường hợp đặc biệt:**
-- Nếu chọn thuật toán không nằm trong khoảng 1 đến 3, chương trình thông báo lựa chọn không hợp lệ.
-- Nếu danh sách đã được sắp xếp, Bubble sort và Insertion sort có thể dừng sớm.
+neu hai san pham co cung gia thi san pham co ma nho hon se dung truoc
 
-### Chức năng 2: Thêm sản phẩm
+chuc nang them san pham
 
-**Input:**
-- Mã sản phẩm.
-- Tên sản phẩm.
-- Giá sản phẩm.
+input la ma san pham ten san pham va gia san pham
 
-**Output:**
-- Thêm thành công và hiển thị mã sản phẩm.
-- Nếu dữ liệu không hợp lệ thì hiển thị thông báo lỗi.
+output la thong bao them thanh cong neu du lieu dung
 
-**Các trường hợp kiểm tra:**
-- Mã phải có dạng DMX và 3 chữ số.
-- Mã không được trùng với sản phẩm đã có.
-- Tên sản phẩm không được để trống.
-- Giá phải là số nguyên từ 10 đến 100000.
-- Nếu có lỗi thì danh sách sản phẩm không bị thay đổi.
+neu du lieu sai thi hien thi loi va khong them san pham
 
-### Chức năng 3: Đo thời gian
+chuc nang do thoi gian
 
-**Input:**
-- Số lượng sản phẩm: 500, 1000, 2000.
-- Dữ liệu sản phẩm ngẫu nhiên được tạo bằng random.Random(5).
+input la so luong san pham 500 1000 va 2000
 
-**Output:**
-- Bảng thời gian thực hiện Selection sort, Bubble sort và Insertion sort.
-- Đơn vị thời gian là mili giây.
+output la thoi gian chay cua ba thuat toan selection bubble va insertion
 
-### Chức năng 4: Thoát
+chuc nang thoat
 
-**Input:** Người dùng chọn 4.
+nguoi dung chon so 4 thi chuong trinh in tam biet va ket thuc
 
-**Output:** In thông báo "Tạm biệt!" và kết thúc chương trình.
+## 2 phan tich cach lam
 
----
+dau tien chuong trinh tao danh sach san pham bang ham make_products
 
-## 2. Phân tích luồng chương trình
+sau do chuong trinh hien thi menu de nguoi dung chon chuc nang
 
-1. Khởi tạo danh sách sản phẩm bằng make_products().
-2. Hiển thị menu chính.
-3. Nhận lựa chọn từ người dùng.
-4. Nếu chọn 1:
-   - Hiển thị menu phụ.
-   - Người dùng chọn một trong ba thuật toán.
-   - Gọi sort_products().
-   - Hiển thị danh sách đã sắp xếp và số phép so sánh.
-5. Nếu chọn 2:
-   - Nhập mã, tên và giá.
-   - Gọi add_product().
-   - Kiểm tra dữ liệu và thêm sản phẩm nếu hợp lệ.
-6. Nếu chọn 3:
-   - Gọi bench() với các kích thước 500, 1000 và 2000.
-   - Hiển thị bảng thời gian.
-7. Nếu chọn 4:
-   - In thông báo tạm biệt.
-   - Kết thúc chương trình.
-8. Nếu lựa chọn không hợp lệ:
-   - In thông báo lỗi.
-   - Quay lại menu chính.
+neu chon xem san pham thi nguoi dung chon mot trong ba thuat toan
 
----
+chuong trinh goi ham sort_products de sap xep danh sach
 
-## 3. Chạy tay ba thuật toán trên 5 sản phẩm
+neu chon them san pham thi chuong trinh nhap ma ten va gia roi goi ham add_product de kiem tra
 
-### Dữ liệu ban đầu
+neu tat ca thong tin hop le thi san pham duoc them vao danh sach
 
-| Mã | Tên | Giá |
-|---|---|---:|
-| DMX104 | Nồi cơm điện | 1290 |
-| DMX101 | Quạt đứng | 690 |
-| DMX107 | Máy xay sinh tố | 890 |
-| DMX102 | Bàn ủi hơi nước | 690 |
-| DMX110 | Lò vi sóng | 2190 |
+neu chon do thoi gian thi ham bench tao danh sach co kich thuoc khac nhau roi do thoi gian cua tung thuat toan
 
-### Selection sort
+neu chon thoat thi chuong trinh dung lai
 
-- Lượt 1: Tìm sản phẩm nhỏ nhất trong 5 sản phẩm, có 4 phép so sánh.
-- Lượt 2: Tìm sản phẩm nhỏ nhất trong 4 sản phẩm còn lại, có 3 phép so sánh.
-- Lượt 3: Có 2 phép so sánh.
-- Lượt 4: Có 1 phép so sánh.
+## 3 cach hoat dong cua ba thuat toan
 
-Tổng số phép so sánh: 4 + 3 + 2 + 1 = 10.
+selection sort
 
-### Bubble sort
+thuat toan nay tim san pham nho nhat trong phan danh sach chua sap xep roi doi cho voi vi tri dau tien cua phan do
 
-- Lượt 1: Có 4 phép so sánh.
-- Lượt 2: Có 3 phép so sánh.
-- Lượt 3: Có 2 phép so sánh.
-- Sau lượt 3 không còn đổi chỗ nên thuật toán dừng.
+sau moi luot se co mot san pham duoc dua ve dung vi tri
 
-Tổng số phép so sánh: 4 + 3 + 2 = 9.
+bubble sort
 
-### Insertion sort
+thuat toan nay so sanh hai san pham dung canh nhau neu san pham truoc lon hon thi doi cho
 
-- Lượt 1: Có 1 phép so sánh.
-- Lượt 2: Có 2 phép so sánh.
-- Lượt 3: Có 3 phép so sánh.
-- Lượt 4: Có 1 phép so sánh.
+sau moi luot san pham co gia lon se dan chuyen ve cuoi danh sach
 
-Tổng số phép so sánh: 1 + 2 + 3 + 1 = 7.
+neu mot luot khong co doi cho thi danh sach da sap xep xong va co the dung lai
 
-### Kết quả
+insertion sort
 
-| Thuật toán | Số phép so sánh |
-|---|---:|
-| Selection sort | 10 |
-| Bubble sort | 9 |
-| Insertion sort | 7 |
+thuat toan nay lay tung san pham tu trai sang phai roi chen vao dung vi tri trong phan da sap xep
 
----
+neu san pham dang xet nho hon san pham dung truoc thi day san pham truoc sang phai
 
-## 4. Đo thời gian chạy
+sau do chen san pham dang xet vao vi tri trong
 
-**Môi trường kiểm thử:**
-- Python: [Điền phiên bản Python trên máy]
-- Hệ điều hành: [Điền hệ điều hành]
-- Công cụ đo: timeit
+ca ba thuat toan deu sap xep theo gia tang dan neu bang gia thi so sanh them ma san pham
 
-Kết quả chạy thực tế:
+## 4 ket qua so sanh
 
-| Số sản phẩm | Selection (ms) | Bubble (ms) | Insertion (ms) |
-|---:|---:|---:|---:|
-| 500 | [Điền kết quả] | [Điền kết quả] | [Điền kết quả] |
-| 1000 | [Điền kết quả] | [Điền kết quả] | [Điền kết quả] |
-| 2000 | [Điền kết quả] | [Điền kết quả] | [Điền kết quả] |
+voi danh sach mau co 5 san pham ket qua so phep so sanh la
 
-### Nhận xét
+selection sort co 10 phep so sanh
 
-Khi số lượng sản phẩm tăng, thời gian chạy của các thuật toán thường tăng đáng kể.
+bubble sort co 9 phep so sanh
 
-Selection sort có độ phức tạp O(n²), Bubble sort trong trường hợp xấu nhất có độ phức tạp O(n²), Insertion sort trong trường hợp xấu nhất cũng có độ phức tạp O(n²).
+insertion sort co 7 phep so sanh
 
-Số phép so sánh là thước đo hữu ích để so sánh thuật toán vì nó ít phụ thuộc vào cấu hình máy tính hơn thời gian chạy thực tế.
+selection sort luon tim vi tri nho nhat trong phan chua sap xep
 
-Thời gian chạy thực tế có thể thay đổi giữa các máy tính. Vì vậy cần sử dụng cùng dữ liệu và điều kiện đo để so sánh công bằng.
+bubble sort co the dung som khi khong con doi cho
 
----
+insertion sort chen phan tu vao phan da sap xep nen co the nhanh khi danh sach gan dung thu tu
 
-## 5. Tự đánh giá
+## 5 nhan xet
 
-Qua bài tập, em hiểu cách hoạt động của ba thuật toán Selection sort, Bubble sort và Insertion sort.
+qua bai nay em hieu cach sap xep san pham theo gia bang ba thuat toan
 
-Em biết cách đếm số phép so sánh, sử dụng cờ dừng sớm trong Bubble sort và giữ nguyên danh sách ban đầu khi thực hiện sắp xếp.
+em biet cach kiem tra thong tin truoc khi them san pham va cach dem so phep so sanh
 
-Em cũng hiểu cách sử dụng timeit để đo thời gian chạy và nhận thấy rằng số phép so sánh giúp đánh giá thuật toán ổn định hơn so với chỉ dựa vào thời gian chạy thực tế.
+em cung hieu rang moi thuat toan co cach lam khac nhau nhung deu co the dua danh sach ve cung mot thu tu
